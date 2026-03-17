@@ -1,0 +1,224 @@
+{
+  "exportVersion": "1.0.0",
+  "exportTime": "2026-03-17T12:00:00.000Z",
+  "generator": "jsdesign-mcp-exporter",
+  "page": {
+    "name": "Homepage",
+    "children": [
+      {
+        "id": "1:2",
+        "name": "Header",
+        "type": "FRAME",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 72,
+        "fills": [{ "type": "SOLID", "color": { "hex": "#FFFFFF", "opacity": 1 } }],
+        "autoLayout": {
+          "mode": "HORIZONTAL",
+          "spacing": 24,
+          "paddingLeft": 48,
+          "paddingRight": 48,
+          "paddingTop": 16,
+          "paddingBottom": 16,
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "counterAxisAlignItems": "CENTER"
+        },
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#000000",
+            "offset": { "x": 0, "y": 1 },
+            "radius": 3,
+            "spread": 0,
+            "opacity": 0.08
+          }
+        ],
+        "children": [
+          {
+            "id": "1:3",
+            "name": "Logo",
+            "type": "FRAME",
+            "visible": true,
+            "x": 48,
+            "y": 16,
+            "width": 120,
+            "height": 40,
+            "fills": [{ "type": "IMAGE", "imageHash": "abc123", "scaleMode": "FILL" }]
+          },
+          {
+            "id": "1:4",
+            "name": "Nav Links",
+            "type": "FRAME",
+            "visible": true,
+            "x": 500,
+            "y": 16,
+            "width": 440,
+            "height": 40,
+            "autoLayout": {
+              "mode": "HORIZONTAL",
+              "spacing": 32,
+              "paddingLeft": 0,
+              "paddingRight": 0,
+              "paddingTop": 8,
+              "paddingBottom": 8,
+              "counterAxisAlignItems": "CENTER"
+            },
+            "children": [
+              {
+                "id": "1:5",
+                "name": "Nav Item - Home",
+                "type": "TEXT",
+                "visible": true,
+                "x": 0,
+                "y": 8,
+                "width": 40,
+                "height": 24,
+                "textStyle": {
+                  "characters": "Home",
+                  "fontSize": 16,
+                  "fontName": { "family": "Inter", "style": "Medium" },
+                  "fontWeight": 500,
+                  "lineHeight": { "value": 24, "unit": "PIXELS" },
+                  "color": { "hex": "#333333", "opacity": 1 },
+                  "textAlignHorizontal": "LEFT"
+                }
+              },
+              {
+                "id": "1:6",
+                "name": "Nav Item - Products",
+                "type": "TEXT",
+                "visible": true,
+                "x": 72,
+                "y": 8,
+                "width": 72,
+                "height": 24,
+                "textStyle": {
+                  "characters": "Products",
+                  "fontSize": 16,
+                  "fontName": { "family": "Inter", "style": "Regular" },
+                  "fontWeight": 400,
+                  "lineHeight": { "value": 24, "unit": "PIXELS" },
+                  "color": { "hex": "#666666", "opacity": 1 },
+                  "textAlignHorizontal": "LEFT"
+                }
+              }
+            ]
+          },
+          {
+            "id": "1:10",
+            "name": "CTA Button",
+            "type": "FRAME",
+            "visible": true,
+            "x": 1272,
+            "y": 16,
+            "width": 120,
+            "height": 40,
+            "cornerRadius": 8,
+            "fills": [{ "type": "SOLID", "color": { "hex": "#4E6EF2", "opacity": 1 } }],
+            "autoLayout": {
+              "mode": "HORIZONTAL",
+              "spacing": 0,
+              "paddingLeft": 20,
+              "paddingRight": 20,
+              "paddingTop": 8,
+              "paddingBottom": 8,
+              "primaryAxisAlignItems": "CENTER",
+              "counterAxisAlignItems": "CENTER"
+            },
+            "children": [
+              {
+                "id": "1:11",
+                "name": "Button Text",
+                "type": "TEXT",
+                "visible": true,
+                "x": 20,
+                "y": 8,
+                "width": 80,
+                "height": 24,
+                "textStyle": {
+                  "characters": "Get Started",
+                  "fontSize": 14,
+                  "fontName": { "family": "Inter", "style": "SemiBold" },
+                  "fontWeight": 600,
+                  "lineHeight": { "value": 24, "unit": "PIXELS" },
+                  "color": { "hex": "#FFFFFF", "opacity": 1 },
+                  "textAlignHorizontal": "CENTER"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2:1",
+        "name": "Hero Section",
+        "type": "FRAME",
+        "visible": true,
+        "x": 0,
+        "y": 72,
+        "width": 1440,
+        "height": 560,
+        "fills": [{ "type": "SOLID", "color": { "hex": "#F5F7FA", "opacity": 1 } }],
+        "autoLayout": {
+          "mode": "VERTICAL",
+          "spacing": 24,
+          "paddingLeft": 120,
+          "paddingRight": 120,
+          "paddingTop": 120,
+          "paddingBottom": 120,
+          "primaryAxisAlignItems": "CENTER",
+          "counterAxisAlignItems": "CENTER"
+        },
+        "children": [
+          {
+            "id": "2:2",
+            "name": "Hero Title",
+            "type": "TEXT",
+            "visible": true,
+            "x": 120,
+            "y": 120,
+            "width": 800,
+            "height": 64,
+            "textStyle": {
+              "characters": "Design to Code, Pixel Perfect",
+              "fontSize": 48,
+              "fontName": { "family": "Inter", "style": "Bold" },
+              "fontWeight": 700,
+              "lineHeight": { "value": 64, "unit": "PIXELS" },
+              "color": { "hex": "#1A1A1A", "opacity": 1 },
+              "textAlignHorizontal": "CENTER"
+            }
+          },
+          {
+            "id": "2:3",
+            "name": "Hero Subtitle",
+            "type": "TEXT",
+            "visible": true,
+            "x": 120,
+            "y": 208,
+            "width": 600,
+            "height": 48,
+            "textStyle": {
+              "characters": "Extract precise design data and generate pixel-perfect code with AI",
+              "fontSize": 18,
+              "fontName": { "family": "Inter", "style": "Regular" },
+              "fontWeight": 400,
+              "lineHeight": { "value": 28, "unit": "PIXELS" },
+              "color": { "hex": "#666666", "opacity": 1 },
+              "textAlignHorizontal": "CENTER"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "designTokens": {
+    "colors": ["#1A1A1A", "#333333", "#4E6EF2", "#666666", "#F5F7FA", "#FFFFFF"],
+    "fontFamilies": ["Inter"],
+    "fontSizes": [14, 16, 18, 48],
+    "spacings": [8, 16, 20, 24, 32, 48, 120],
+    "radii": [8]
+  }
+}

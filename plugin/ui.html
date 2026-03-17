@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      padding: 20px;
+      background: #fafafa;
+      color: #333;
+    }
+    h1 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .subtitle { font-size: 12px; color: #999; margin-bottom: 20px; }
+    .btn-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    button {
+      padding: 12px 16px; border: 1px solid #e0e0e0; border-radius: 8px;
+      background: #fff; cursor: pointer; font-size: 14px; text-align: left; transition: all 0.2s;
+    }
+    button:hover { border-color: #4e6ef2; background: #f0f4ff; }
+    button:active { background: #e0e8ff; }
+    button .btn-title { font-weight: 600; margin-bottom: 2px; }
+    button .btn-desc { font-size: 12px; color: #888; }
+    .btn-primary { background: #4e6ef2; color: #fff; border-color: #4e6ef2; }
+    .btn-primary:hover { background: #3a5bd9; }
+    .btn-primary .btn-desc { color: rgba(255,255,255,0.8); }
+    .output-section { margin-top: 12px; display: none; }
+    .output-section.show { display: block; }
+    .output-label { font-size: 12px; color: #666; margin-bottom: 6px; }
+    .output-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .output-actions button { flex: 1; text-align: center; padding: 8px 12px; font-size: 13px; }
+    .status {
+      margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 13px; display: none;
+    }
+    .status.show { display: block; }
+    .status.success { background: #f0faf0; color: #2d8c2d; border: 1px solid #c8e6c8; }
+    .status.error { background: #fef0f0; color: #c62828; border: 1px solid #f5c6c6; }
+    .status.info { background: #f0f4ff; color: #3a5bd9; border: 1px solid #c6d4f5; }
+    .server-config {
+      margin-top: 16px; padding: 12px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;
+    }
+    .server-config label { font-size: 12px; color: #666; display: block; margin-bottom: 4px; }
+    .server-config input {
+      width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;
+    }
+    .server-config input:focus { outline: none; border-color: #4e6ef2; }
+  </style>
+</head>
+<body>
+  <h1>JsDesign MCP Exporter</h1>
+  <p class="subtitle">Export design data for Claude via MCP</p>
+
+  <div class="btn-group">
+    <button class="btn-primary" id="btn-export-page">
+      <div class="btn-title">Export Page</div>
+      <div class="btn-desc">Export all elements on the current page</div>
+    </button>
+    <button id="btn-export-selection">
+      <div class="btn-title">Export Selection</div>
+      <div class="btn-desc">Export currently selected elements</div>
+    </button>
+    <button id="btn-export-component">
+      <div class="btn-title">Export Component</div>
+      <div class="btn-desc">Export the first selected component in detail</div>
+    </button>
+  </div>
+
+  <div class="server-config">
+    <label>MCP Server URL (optional, leave empty to download JSON only)</label>
+    <input type="text" id="server-url" placeholder="http://localhost:3333" />
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div class="output-section" id="output-section">
+    <div class="output-label">Data ready</div>
+    <div class="output-actions">
+      <button id="btn-download">Download JSON</button>
+      <button id="btn-send">Send to MCP Server</button>
+    </div>
+  </div>
+
+  <script>
+    var currentData = null;
+    var currentFileName = 'design-data.json';
+
+    function showStatus(message, type) {
+      var el = document.getElementById('status');
+      el.textContent = message;
+      el.className = 'status show ' + type;
+    }
+
+    function showOutput() {
+      document.getElementById('output-section').className = 'output-section show';
+    }
+
+    function hideOutput() {
+      document.getElementById('output-section').className = 'output-section';
+    }
+
+    document.getElementById('btn-export-page').onclick = function () {
+      hideOutput();
+      showStatus('Exporting page data...', 'info');
+      parent.postMessage({ pluginMessage: { type: 'export-page' } }, '*');
+    };
+
+    document.getElementById('btn-export-selection').onclick = function () {
+      hideOutput();
+      showStatus('Exporting selection...', 'info');
+      parent.postMessage({ pluginMessage: { type: 'export-selection' } }, '*');
+    };
+
+    document.getElementById('btn-export-component').onclick = function () {
+      hideOutput();
+      showStatus('Exporting component...', 'info');
+      parent.postMessage({ pluginMessage: { type: 'export-component' } }, '*');
+    };
+
+    document.getElementById('btn-download').onclick = function () {
+      if (!currentData) return;
+      var blob = new Blob([JSON.stringify(currentData, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = currentFileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      showStatus('JSON file downloaded', 'success');
+    };
+
+    document.getElementById('btn-send').onclick = function () {
+      if (!currentData) return;
+      var serverUrl = document.getElementById('server-url').value.trim();
+      if (!serverUrl) {
+        showStatus('Please enter MCP Server URL', 'error');
+        return;
+      }
+      showStatus('Sending to MCP Server...', 'info');
+      fetch(serverUrl + '/api/design-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(currentData),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function () {
+          showStatus('Sent to MCP Server successfully', 'success');
+        })
+        .catch(function (err) {
+          showStatus('Failed to send: ' + err.message, 'error');
+        });
+    };
+
+    window.onmessage = function (event) {
+      var msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'page-data') {
+        currentData = msg.data;
+        currentFileName = (msg.data.page ? msg.data.page.name : 'page') + '-design-data.json';
+        var size = (JSON.stringify(msg.data).length / 1024).toFixed(1);
+        showStatus('Page exported (' + size + ' KB)', 'success');
+        showOutput();
+        autoSend();
+      }
+
+      if (msg.type === 'selection-data') {
+        currentData = msg.data;
+        currentFileName = 'selection-design-data.json';
+        showStatus('Selection exported', 'success');
+        showOutput();
+        autoSend();
+      }
+
+      if (msg.type === 'component-data') {
+        currentData = msg.data;
+        currentFileName = (msg.data.component ? msg.data.component.name : 'component') + '-design-data.json';
+        showStatus('Component exported', 'success');
+        showOutput();
+        autoSend();
+      }
+
+      if (msg.type === 'error') {
+        showStatus(msg.message, 'error');
+      }
+    };
+
+    function autoSend() {
+      var serverUrl = document.getElementById('server-url').value.trim();
+      if (serverUrl && currentData) {
+        document.getElementById('btn-send').click();
+      }
+    }
+  </script>
+</body>
+</html>

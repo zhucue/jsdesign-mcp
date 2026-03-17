@@ -1,0 +1,7 @@
+{
+  "name": "JsDesign MCP Exporter",
+  "id": "jsdesign-mcp-exporter",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html"
+}

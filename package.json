@@ -1,0 +1,23 @@
+{
+  "name": "jsdesign-mcp",
+  "version": "1.0.0",
+  "description": "Extract design data from JsDesign (即时设计) and serve it via MCP for pixel-perfect code generation",
+  "scripts": {
+    "build": "cd mcp-server && npm run build",
+    "start": "cd mcp-server && npm start",
+    "dev": "cd mcp-server && npm run dev"
+  },
+  "keywords": [
+    "jsdesign",
+    "mcp",
+    "design-to-code",
+    "即时设计",
+    "model-context-protocol"
+  ],
+  "author": "zhucue",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhucue/jsdesign-mcp.git"
+  }
+}
